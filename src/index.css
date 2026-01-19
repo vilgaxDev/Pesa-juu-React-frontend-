@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 30% 8%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 35% 12%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 35% 10%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 350 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 190 80% 50%;
+    --secondary-foreground: 220 30% 8%;
+
+    --muted: 220 25% 18%;
+    --muted-foreground: 200 15% 55%;
+
+    --accent: 35 95% 55%;
+    --accent-foreground: 220 30% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 25% 20%;
+    --input: 220 25% 15%;
+    --ring: 350 85% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom game colors */
+    --game-dark: 220 35% 6%;
+    --game-panel: 220 35% 10%;
+    --game-curve: 350 85% 55%;
+    --game-glow: 350 100% 60%;
+    --multiplier-low: 190 80% 50%;
+    --multiplier-mid: 45 100% 50%;
+    --multiplier-high: 280 80% 60%;
+    --online-green: 145 70% 50%;
+    --bet-orange: 25 95% 55%;
+
+    --sidebar-background: 220 35% 8%;
+    --sidebar-foreground: 200 20% 95%;
+    --sidebar-primary: 350 85% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 35% 15%;
+    --sidebar-accent-foreground: 200 20% 95%;
+    --sidebar-border: 220 25% 20%;
+    --sidebar-ring: 350 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', 'Roboto', sans-serif;
+  }
+
+  .font-game {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .game-gradient {
+    background: radial-gradient(ellipse at 70% 50%, hsl(350 50% 15% / 0.8) 0%, hsl(var(--game-dark)) 70%);
+  }
+
+  .curve-glow {
+    filter: drop-shadow(0 0 20px hsl(var(--game-glow) / 0.8)) drop-shadow(0 0 40px hsl(var(--game-glow) / 0.4));
+  }
+
+  .multiplier-glow {
+    text-shadow: 0 0 30px hsl(var(--foreground) / 0.5), 0 0 60px hsl(var(--foreground) / 0.3);
+  }
+
+  .neon-border {
+    box-shadow: inset 0 0 0 1px hsl(var(--secondary) / 0.3), 0 0 15px hsl(var(--secondary) / 0.1);
+  }
+
+  .panel-gradient {
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--game-dark)) 100%);
+  }
+
+  .btn-glow {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      opacity: 1;
+      filter: brightness(1);
+    }
+
+    50% {
+      opacity: 0.8;
+      filter: brightness(1.2);
+    }
+  }
+
+  @keyframes curveGrow {
+    from {
+      stroke-dashoffset: 1000;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .animate-curve {
+    stroke-dasharray: 1000;
+    animation: curveGrow 5s ease-out forwards;
+  }
+
+  @keyframes propeller-spin {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-propeller {
+    animation: propeller-spin 1s linear infinite;
+  }
+
+  @keyframes sunburst-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-sunburst {
+    animation: sunburst-rotate 120s linear infinite;
+  }
+
+  .animate-propeller-fast {
+    animation: propeller-spin 0.2s linear infinite;
+  }
+}
